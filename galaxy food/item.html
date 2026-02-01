@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dish Detail</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Galaxy Food</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#detail">Menu</a>
+    </nav>
+  </header>
+
+  <section id="detail" class="menu" style="padding-top:4rem;">
+    <div class="form-container" style="max-width:600px;">
+      <h2 id="dish-name">Loading…</h2>
+      <p id="dish-desc">Our chef’s finest selection.</p>
+      <p><strong>Price:</strong> ₹<span id="dish-price">0</span></p>
+      <button id="buy-btn">Buy Now</button>
+    </div>
+  </section>
+
+  <script>
+    // parse ?name=…&price=…
+    const params = new URLSearchParams(location.search);
+    const name = params.get('name') || 'Dish';
+    const price = params.get('price') || '0';
+    document.getElementById('dish-name').textContent = name;
+    document.getElementById('dish-price').textContent = price;
+    document.getElementById('buy-btn').onclick = () => {
+      // if logged-in flag in localStorage → go to checkout
+      if (localStorage.getItem('galaxyUser')) {
+        location.href = `checkout.html?name=${encodeURIComponent(name)}&price=${price}`;
+      } else {
+        location.href = `login.html?redirect=item&name=${encodeURIComponent(name)}&price=${price}`;
+      }
+    };
+  </script>
+</body>
+</html>

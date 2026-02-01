@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="form-container">
+    <h2>Confirm Your Order</h2>
+    <p><strong>Dish:</strong> <span id="ck-name"></span></p>
+    <p><strong>Price:</strong> ₹<span id="ck-price"></span></p>
+    <form id="chk-form">
+      <label>Delivery Address<textarea id="addr" required></textarea></label>
+      <label>Phone Number<input type="tel" id="phone" required></label>
+      <button type="submit">Place Order</button>
+    </form>
+  </section>
+
+  <script>
+    // load name/price from URL
+    const ps = new URLSearchParams(location.search);
+    document.getElementById('ck-name').textContent = ps.get('name') || '';
+    document.getElementById('ck-price').textContent = ps.get('price') || '';
+    document.getElementById('chk-form').onsubmit = e => {
+      e.preventDefault();
+      alert('Thank you! Your order has been placed.');
+      localStorage.removeItem('galaxyUser');
+      location.href = 'index.html';
+    };
+  </script>
+</body>
+</html>

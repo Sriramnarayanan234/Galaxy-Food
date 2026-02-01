@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="form-container">
+    <h2>Create Account</h2>
+    <form id="signup-form">
+      <label>Name<input type="text" id="nm" required></label>
+      <label>Email<input type="email" id="em" required></label>
+      <label>Password<input type="password" id="pw" required></label>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+  </section>
+
+  <script>
+    document.getElementById('signup-form').onsubmit = e => {
+      e.preventDefault();
+      // for demo: treat same as login
+      localStorage.setItem('galaxyUser', document.getElementById('em').value);
+      location.href = 'index.html';
+    };
+  </script>
+</body>
+</html>
